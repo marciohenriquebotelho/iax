@@ -13,8 +13,8 @@ import { config } from "dotenv";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "../src/lib/supabase/database.types";
 
-config({ path: ".env.local" });
-config({ path: ".env" });
+config({ path: ".env.local", quiet: true });
+config({ path: ".env", quiet: true });
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const secret = process.env.SUPABASE_SECRET_KEY;

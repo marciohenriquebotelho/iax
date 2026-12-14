@@ -1,4 +1,4 @@
 import { config } from "dotenv";
 
-config({ path: ".env.local" });
-config({ path: ".env" });
+config({ path: ".env.local", quiet: true });
+config({ path: ".env", quiet: true });
