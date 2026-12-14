@@ -52,6 +52,13 @@ export function como(papel: Papel): Promise<Cliente> {
   return s;
 }
 
+/** Visitante sem login (papel anon), como na página pública /solicitar. */
+export function anonimo(): Cliente {
+  return createClient<Database>(URL_SB, CHAVE_PUBLICA, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
 export function admin(): Cliente {
   return createClient<Database>(URL_SB, env("SUPABASE_SECRET_KEY"), {
     auth: { persistSession: false, autoRefreshToken: false },

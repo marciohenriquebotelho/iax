@@ -335,6 +335,81 @@ export type Database = {
         };
         Relationships: [];
       };
+      solicitacoes: {
+        Row: {
+          analisada_em: string | null;
+          analisada_por: string | null;
+          cidade: string;
+          consentimento_em: string;
+          documento: string;
+          email: string | null;
+          endereco: string | null;
+          id: string;
+          motivo: string;
+          motivo_detalhe: string | null;
+          nome: string;
+          nome_comercio: string;
+          observacao_dono: string | null;
+          ramo: string | null;
+          recebida_em: string;
+          renda_mensal: number;
+          status: Database["public"]["Enums"]["status_solicitacao"];
+          telefone: string;
+          valor_desejado: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          analisada_em?: string | null;
+          analisada_por?: string | null;
+          cidade: string;
+          consentimento_em: string;
+          documento: string;
+          email?: string | null;
+          endereco?: string | null;
+          id?: string;
+          motivo: string;
+          motivo_detalhe?: string | null;
+          nome: string;
+          nome_comercio: string;
+          observacao_dono?: string | null;
+          ramo?: string | null;
+          recebida_em?: string;
+          renda_mensal: number;
+          status?: Database["public"]["Enums"]["status_solicitacao"];
+          telefone: string;
+          valor_desejado?: number | null;
+        };
+        Update: {
+          analisada_em?: string | null;
+          analisada_por?: string | null;
+          cidade?: string;
+          consentimento_em?: string;
+          documento?: string;
+          email?: string | null;
+          endereco?: string | null;
+          id?: string;
+          motivo?: string;
+          motivo_detalhe?: string | null;
+          nome?: string;
+          nome_comercio?: string;
+          observacao_dono?: string | null;
+          ramo?: string | null;
+          recebida_em?: string;
+          renda_mensal?: number;
+          status?: Database["public"]["Enums"]["status_solicitacao"];
+          telefone?: string;
+          valor_desejado?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "solicitacoes_analisada_por_fkey";
+            columns: ["analisada_por"];
+            isOneToOne: false;
+            referencedRelation: "perfis";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       uso_servicos: {
         Row: {
           criado_em: string;
@@ -537,6 +612,14 @@ export type Database = {
       };
     };
     Functions: {
+      analisar_solicitacao: {
+        Args: {
+          p_id: string;
+          p_observacao: string;
+          p_status: Database["public"]["Enums"]["status_solicitacao"];
+        };
+        Returns: undefined;
+      };
       calcular_parcelas: {
         Args: {
           p_dias_entre: number;
@@ -568,8 +651,27 @@ export type Database = {
       };
       eh_dono: { Args: Record<PropertyKey, never>; Returns: boolean };
       eh_motoboy: { Args: Record<PropertyKey, never>; Returns: boolean };
+      enviar_solicitacao: {
+        Args: {
+          p_cidade: string;
+          p_consentimento: boolean;
+          p_documento: string;
+          p_email: string;
+          p_endereco: string;
+          p_motivo: string;
+          p_motivo_detalhe: string;
+          p_nome: string;
+          p_nome_comercio: string;
+          p_ramo: string;
+          p_renda_mensal: string;
+          p_telefone: string;
+          p_valor_desejado: string;
+        };
+        Returns: undefined;
+      };
       estornar_lancamento: { Args: { p_lancamento_id: string; p_motivo: string }; Returns: string };
       hoje: { Args: Record<PropertyKey, never>; Returns: string };
+      ler_reais: { Args: { p_texto: string }; Returns: number };
       minha_carteira: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -630,6 +732,7 @@ export type Database = {
       papel_usuario: "dono" | "motoboy";
       status_cliente: "prospecto" | "ativo" | "inativo";
       status_contrato: "ativo" | "quitado" | "renegociado" | "cancelado";
+      status_solicitacao: "nova" | "em_analise" | "aprovada" | "recusada";
       tipo_lancamento: "liberacao" | "pagamento" | "multa" | "juros_mora" | "desconto" | "estorno";
       tipo_visita: "captacao" | "analise" | "cobranca";
     };
@@ -752,6 +855,7 @@ export const Constants = {
       papel_usuario: ["dono", "motoboy"],
       status_cliente: ["prospecto", "ativo", "inativo"],
       status_contrato: ["ativo", "quitado", "renegociado", "cancelado"],
+      status_solicitacao: ["nova", "em_analise", "aprovada", "recusada"],
       tipo_lancamento: ["liberacao", "pagamento", "multa", "juros_mora", "desconto", "estorno"],
       tipo_visita: ["captacao", "analise", "cobranca"],
     },
