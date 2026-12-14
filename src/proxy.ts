@@ -13,6 +13,11 @@ export async function proxy(request: NextRequest) {
     (rota) => pathname === rota || pathname.startsWith(`${rota}/`),
   );
 
+  // API (ex.: fila de fotos do service worker): 401, nunca redirecionar.
+  if (!autenticado && pathname.startsWith("/api/")) {
+    return Response.json({ erro: "Sessão expirada." }, { status: 401 });
+  }
+
   if (!autenticado && !publica) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";

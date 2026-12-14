@@ -1,0 +1,68 @@
+/*
+ * Tokens de design: neutros, sem biblioteca de componentes.
+ * Regras de uso (ver CLAUDE.md): sem gradientes, sem texto em gradiente,
+ * sem sombra como padrão, sem cartão arredondado para todo conteúdo,
+ * sem emoji em títulos. Hierarquia por tipografia, espaço e linhas finas.
+ */
+:root {
+  /* Cores: tinta, papel e cinzas quentes. Um acento só. */
+  --cor-tinta: #1c1f23;
+  --cor-tinta-suave: #4a4f57;
+  --cor-tinta-fraca: #767b83;
+  --cor-papel: #ffffff;
+  --cor-papel-2: #f6f5f2;
+  --cor-papel-3: #ecebe6;
+  --cor-linha: #dcdad3;
+  --cor-linha-forte: #b9b6ad;
+
+  --cor-acento: #1f3a5f; /* azul-ardósia: links, foco, ação principal */
+  --cor-acento-texto: #ffffff;
+
+  /* Estados financeiros: discretos, sempre acompanhados de texto. */
+  --cor-atraso: #a3311f;
+  --cor-atraso-fundo: #f8ebe7;
+  --cor-em-dia: #2f6b3a;
+  --cor-em-dia-fundo: #eaf2ea;
+  --cor-aviso: #8a5a00;
+  --cor-aviso-fundo: #f7efdc;
+
+  --cor-foco: var(--cor-acento);
+
+  /* Tipografia: fonte do sistema (sem download no celular). */
+  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --fonte-numeros: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-md: 1rem;
+  --texto-lg: 1.125rem;
+  --texto-xl: 1.375rem;
+  --texto-2xl: 1.75rem;
+
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-forte: 650;
+
+  --altura-linha: 1.5;
+  --altura-linha-titulo: 1.2;
+
+  /* Raios: pequenos. */
+  --raio-0: 0;
+  --raio-1: 2px;
+  --raio-2: 4px;
+  --raio-3: 6px;
+
+  /* Espaçamento: base 4 px. */
+  --espaco-1: 0.25rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 0.75rem;
+  --espaco-4: 1rem;
+  --espaco-5: 1.5rem;
+  --espaco-6: 2rem;
+  --espaco-7: 3rem;
+
+  /* Alvo de toque mínimo no celular. */
+  --alvo-toque: 44px;
+
+  --largura-conteudo: 64rem;
+}

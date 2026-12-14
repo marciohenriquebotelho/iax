@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Cabecalho } from "@/components/ui/cabecalho";
+import { RegistrarServiceWorker } from "@/components/ui/registrar-service-worker";
 
 export default function LayoutCampo({ children }: LayoutProps<"/">) {
   return (
@@ -9,6 +10,7 @@ export default function LayoutCampo({ children }: LayoutProps<"/">) {
         <Link href="/captacao">Captação</Link>
       </Cabecalho>
       {children}
+      <RegistrarServiceWorker />
     </>
   );
 }

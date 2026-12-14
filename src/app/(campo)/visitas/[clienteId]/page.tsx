@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { DadosCrus } from "@/components/ui/dados-crus";
+import { EnviarFoto } from "@/components/ui/enviar-foto";
 import { exigirPapel } from "@/lib/auth/sessao";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { registrarVisita } from "../../acoes";
@@ -70,6 +71,13 @@ async function Cliente({
         </label>
         <button type="submit">Registrar</button>
       </form>
+
+      {visitas.data?.[0] ? (
+        <>
+          <h2>Foto da última visita</h2>
+          <EnviarFoto visitaId={visitas.data[0].id} />
+        </>
+      ) : null}
 
       <h2>visitas</h2>
       <DadosCrus dados={visitas.data} erro={visitas.error} />
