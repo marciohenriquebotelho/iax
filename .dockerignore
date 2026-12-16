@@ -1,0 +1,14 @@
+# Nunca mandar segredos nem artefatos locais para o contexto do build.
+.env*
+!.env.example
+node_modules
+.next
+.git
+.claude
+coverage
+supabase/.temp
+supabase/.branches
+tests
+*.tsbuildinfo
+Dockerfile
+.dockerignore

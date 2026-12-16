@@ -1,0 +1,127 @@
+.pagina {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-block: var(--espaco-6) var(--espaco-7);
+}
+
+.marca {
+  margin: 0;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-forte);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cor-acento);
+}
+
+.titulo {
+  font-size: var(--texto-2xl);
+  margin-block: var(--espaco-2) var(--espaco-3);
+}
+
+.intro {
+  color: var(--cor-tinta-suave);
+  margin-block-end: var(--espaco-6);
+}
+
+.formulario fieldset {
+  border: 0;
+  border-top: 1px solid var(--cor-linha);
+  margin: 0 0 var(--espaco-5);
+  padding: var(--espaco-4) 0 0;
+}
+
+.formulario legend {
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-forte);
+  padding: 0 var(--espaco-2) 0 0;
+}
+
+.formulario label {
+  margin-block: var(--espaco-3);
+  font-weight: var(--peso-medio);
+}
+
+.formulario input:not([type="checkbox"]),
+.formulario select,
+.formulario textarea {
+  display: block;
+  width: 100%;
+  margin-top: var(--espaco-1);
+  font-weight: var(--peso-normal);
+}
+
+.formulario small {
+  display: block;
+  margin-top: var(--espaco-1);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-normal);
+  color: var(--cor-tinta-fraca);
+}
+
+.opcional {
+  font-weight: var(--peso-normal);
+  color: var(--cor-tinta-fraca);
+}
+
+.dupla {
+  display: grid;
+  gap: 0 var(--espaco-4);
+}
+
+@media (min-width: 36rem) {
+  .dupla {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.consentimento {
+  display: flex !important;
+  gap: var(--espaco-3);
+  align-items: flex-start;
+  font-weight: var(--peso-normal) !important;
+  color: var(--cor-tinta-suave);
+}
+
+.consentimento input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  margin-top: 0.15rem;
+  accent-color: var(--cor-acento);
+}
+
+.formulario button {
+  width: 100%;
+  margin-top: var(--espaco-4);
+  font-weight: var(--peso-forte);
+}
+
+@media (min-width: 36rem) {
+  .formulario button {
+    width: auto;
+    padding-inline: var(--espaco-6);
+  }
+}
+
+.formulario button:disabled {
+  opacity: 0.6;
+}
+
+.isca {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.recebido {
+  border-left: 3px solid var(--cor-em-dia);
+  background: var(--cor-em-dia-fundo);
+  padding: var(--espaco-3) var(--espaco-4);
+}
+
+.recebido h2 {
+  margin-top: 0;
+}
