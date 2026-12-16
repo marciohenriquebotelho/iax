@@ -31,3 +31,36 @@ export function formatarDataHora(iso: string | null | undefined): string {
     timeStyle: "short",
   }).format(new Date(iso));
 }
+
+// ---------- Entrada de valores (texto digitado → texto decimal) ----------
+// Só reescreve o texto: nenhuma conta. Espelha public.ler_reais() do banco.
+
+/**
+ * Valor em reais digitado por gente → decimal canônico para o banco.
+ * "1.234,56" → "1234.56"; "R$ 2.500" → "2500"; "800,5" → "800.5".
+ * Devolve null se o texto não for um valor válido.
+ */
+export function lerValorDigitado(texto: string | null | undefined): string | null {
+  let v = (texto ?? "").replace(/R\$/gi, "").replace(/\s/g, "");
+  if (v === "") return null;
+  if (v.includes(",")) {
+    if (!/^\d{1,3}(\.\d{3})*,\d{1,2}$/.test(v) && !/^\d+,\d{1,2}$/.test(v)) return null;
+    v = v.replace(/\./g, "").replace(",", ".");
+  } else if (/^\d{1,3}(\.\d{3})+$/.test(v)) {
+    v = v.replace(/\./g, "");
+  } else if (!/^\d+(\.\d{1,2})?$/.test(v)) {
+    return null;
+  }
+  return v;
+}
+
+/** "1234.5" → "1234,50": para preencher um campo com valor vindo do banco. */
+export function valorParaCampo(valor: string | null | undefined): string {
+  const formatado = formatarReais(valor);
+  return formatado.startsWith("R$ ") ? formatado.slice(3) : "";
+}
+
+/** O decimal em texto é maior que zero? Sem converter para number. */
+export function ehPositivo(valor: string | null | undefined): boolean {
+  return /^\d+(\.\d+)?$/.test(valor ?? "") && /[1-9]/.test(valor ?? "");
+}

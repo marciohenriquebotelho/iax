@@ -7,6 +7,7 @@ export default function LayoutDono({ children }: LayoutProps<"/">) {
       <Cabecalho papel="dono">
         <Link href="/painel">Painel</Link> ·{" "}
         <Link href="/clientes">Clientes</Link> ·{" "}
+        <Link href="/contratos">Contratos</Link> ·{" "}
         <Link href="/solicitacoes">Solicitações</Link>
       </Cabecalho>
       {children}

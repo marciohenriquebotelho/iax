@@ -1,0 +1,172 @@
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--espaco-3) var(--espaco-5);
+  margin: var(--espaco-4) 0;
+  padding: var(--espaco-3) 0;
+  border-block: 1px solid var(--cor-linha);
+}
+
+.resumo dt {
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-fraca);
+}
+
+.resumo dd {
+  margin: 0;
+  font-family: var(--fonte-numeros);
+  font-size: var(--texto-lg);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--texto-sm);
+}
+
+.tabela th,
+.tabela td {
+  text-align: left;
+  padding: var(--espaco-2) var(--espaco-3) var(--espaco-2) 0;
+  border-bottom: 1px solid var(--cor-linha);
+  vertical-align: top;
+}
+
+.tabela th {
+  font-weight: var(--peso-medio);
+  color: var(--cor-tinta-fraca);
+  white-space: nowrap;
+}
+
+.tabela .numero {
+  font-family: var(--fonte-numeros);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.rolagem {
+  overflow-x: auto;
+}
+
+.atraso {
+  color: var(--cor-atraso);
+}
+
+.emDia {
+  color: var(--cor-em-dia);
+}
+
+.estornado td {
+  color: var(--cor-tinta-fraca);
+  text-decoration: line-through;
+}
+
+.estornado td:last-child {
+  text-decoration: none;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+  white-space: nowrap;
+}
+
+.selo {
+  display: inline-block;
+  font-size: var(--texto-sm);
+  padding: 0 var(--espaco-2);
+  border-radius: var(--raio-1);
+  background: var(--cor-papel-3);
+  color: var(--cor-tinta-suave);
+}
+
+.selo[data-status="ativo"] {
+  background: var(--cor-em-dia-fundo);
+  color: var(--cor-em-dia);
+}
+
+.selo[data-status="cancelado"],
+.selo[data-status="renegociado"] {
+  background: var(--cor-aviso-fundo);
+  color: var(--cor-aviso);
+}
+
+.formulario {
+  max-width: 32rem;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+  display: block;
+  width: 100%;
+  margin-top: var(--espaco-1);
+}
+
+.formulario input[type="checkbox"] {
+  display: inline-block;
+  width: auto;
+  min-height: 0;
+  margin-right: var(--espaco-2);
+}
+
+.formulario button {
+  margin-top: var(--espaco-3);
+}
+
+.formulario button:disabled {
+  opacity: 0.6;
+}
+
+.botaoPerigo {
+  background: var(--cor-atraso) !important;
+  border-color: var(--cor-atraso) !important;
+}
+
+.dupla {
+  display: grid;
+  gap: 0 var(--espaco-4);
+}
+
+@media (min-width: 36rem) {
+  .dupla {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ajuda {
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-fraca);
+}
+
+.voltar {
+  font-size: var(--texto-sm);
+}
+
+.linhaParcela {
+  display: grid;
+  grid-template-columns: 4rem 1fr 1fr auto;
+  gap: var(--espaco-2);
+  align-items: end;
+}
+
+.linhaParcela label {
+  margin: 0;
+  font-size: var(--texto-sm);
+}
+
+.botaoSecundario {
+  background: var(--cor-papel) !important;
+  color: var(--cor-acento) !important;
+}
+
+/* Texto só para leitor de tela. */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

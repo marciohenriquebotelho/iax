@@ -492,6 +492,41 @@ export type Database = {
       };
     };
     Views: {
+      v_contratos_situacao: {
+        Row: {
+          abatido: number | null;
+          cliente_id: string;
+          cliente_nome: string;
+          contrato_id: string;
+          encargos: number | null;
+          maior_atraso_dias: number | null;
+          parcelas: number | null;
+          parcelas_em_atraso: number | null;
+          parcelas_pagas: number | null;
+          proximo_vencimento: string | null;
+          saldo: number | null;
+          saldo_em_atraso: number | null;
+          status_contrato: Database["public"]["Enums"]["status_contrato"];
+          valor_parcelas: number | null;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "contratos_cliente_id_fkey";
+            columns: ["cliente_id"];
+            isOneToOne: false;
+            referencedRelation: "clientes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "parcelas_contrato_id_fkey";
+            columns: ["contrato_id"];
+            isOneToOne: false;
+            referencedRelation: "contratos";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       v_lancamentos_efetivos: {
         Row: {
           contrato_id: string;
@@ -724,6 +759,34 @@ export type Database = {
           p_valor: number;
         };
         Returns: string;
+      };
+      simular_contrato: {
+        Args: {
+          p_data_liberacao: string;
+          p_dias_entre?: number;
+          p_primeiro_vencimento?: string;
+          p_qtd: number;
+          p_valor: number;
+          p_valor_total: number;
+        };
+        Returns: {
+          numero: number;
+          valor_juros: number;
+          valor_principal: number;
+          valor_total: number;
+          vencimento: string;
+        }[];
+      };
+      validar_condicoes_contrato: {
+        Args: {
+          p_data_liberacao: string;
+          p_dias_entre: number;
+          p_primeiro_vencimento: string;
+          p_qtd: number;
+          p_valor: number;
+          p_valor_total: number;
+        };
+        Returns: undefined;
       };
     };
     Enums: {
